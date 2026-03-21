@@ -1,1 +1,144 @@
-<\!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>鬼が島に移住する島生活シミュレーター</title><style>*{margin:0;padding:0;box-sizing:border-box}body{font-family:'Noto Sans JP',sans-serif;background:#0f172a;color:#e2e8f0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2rem}h1{font-size:2.5rem;margin-bottom:.5rem}.sub{color:#94a3b8;margin-bottom:2rem}.badge{display:inline-block;padding:.4rem 1rem;background:rgba(56,189,248,.1);border:1px solid rgba(56,189,248,.3);border-radius:999px;color:#38bdf8;font-size:.85rem;margin-bottom:1.5rem}.desc{max-width:400px;color:#94a3b8;line-height:1.8}.wip{margin-top:2rem;padding:1rem 2rem;background:rgba(255,255,255,.05);border-radius:8px;font-size:.85rem;color:#64748b}</style></head><body><div style="font-size:4rem;margin-bottom:1rem">🚧</div><h1>👹 鬼が島移住 鬼が島に移住する島生活シミュレーター</h1><p class="sub">oni-island-life</p><div class="badge">開発中</div><p class="desc">このアプリは現在開発中です。もうすぐ遊べるようになります！</p><div class="wip">🛠 Under Construction — Coming Soon</div></body></html>
+<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>鬼ヶ島ライフ</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:system-ui,-apple-system,sans-serif;background:linear-gradient(180deg,#1a0000,#0a0a1a);color:#fecaca;min-height:100vh}
+.c{max-width:540px;margin:0 auto;padding:12px}
+h1{text-align:center;font-size:1.4rem;padding:8px 0;color:#f87171;text-shadow:0 0 20px rgba(248,113,113,.3)}
+.bar{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px}
+.bi{background:rgba(248,113,113,.06);border:1px solid rgba(248,113,113,.15);border-radius:10px;padding:8px;text-align:center}
+.bl{font-size:.6rem;color:#f87171}.bv{font-size:1rem;font-weight:700;color:#fca5a5}
+.tabs{display:flex;gap:6px;margin-bottom:12px}
+.tab{flex:1;padding:10px;text-align:center;background:rgba(255,255,255,.04);border:1px solid rgba(248,113,113,.12);border-radius:10px;cursor:pointer;font-size:.8rem;font-weight:600;transition:all .2s}
+.tab.active{background:rgba(248,113,113,.15);border-color:rgba(248,113,113,.4);color:#fca5a5}
+.panel{background:rgba(255,255,255,.03);border:1px solid rgba(248,113,113,.1);border-radius:14px;padding:14px;margin-bottom:12px}
+.panel h2{font-size:.85rem;color:#f87171;margin-bottom:10px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cell{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);border-radius:10px;padding:12px;text-align:center;cursor:pointer;transition:all .2s;user-select:none}
+.cell:hover{border-color:rgba(248,113,113,.3);transform:translateY(-1px)}
+.cell:active{transform:scale(.96)}
+.cell-e{font-size:2rem}.cell-n{font-size:.7rem;font-weight:600;margin-top:2px}
+.cell-d{font-size:.6rem;color:#94a3b8;margin-top:2px}
+.island{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-bottom:12px}
+.tile{aspect-ratio:1;background:rgba(34,197,94,.1);border:1px solid rgba(34,197,94,.15);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;cursor:pointer;transition:all .2s}
+.tile:hover{background:rgba(34,197,94,.2)}
+.tile.water{background:rgba(56,189,248,.1);border-color:rgba(56,189,248,.15)}
+.oni{background:rgba(248,113,113,.08);border:1px solid rgba(248,113,113,.12);border-radius:12px;padding:10px;margin-bottom:8px;display:flex;align-items:center;gap:10px}
+.oni-e{font-size:2.2rem}.oni-info{flex:1}
+.oni-name{font-weight:700;font-size:.9rem}
+.oni-mood{font-size:.7rem;color:#94a3b8}
+.mood-bar{height:5px;background:rgba(255,255,255,.1);border-radius:3px;margin-top:4px;overflow:hidden}
+.mood-fill{height:100%;border-radius:3px;transition:width .3s}
+.btn{border:none;padding:12px;border-radius:10px;font-size:.9rem;font-weight:600;cursor:pointer;font-family:inherit;color:#fff;width:100%;transition:all .2s;margin-top:6px}
+.btn:active{transform:scale(.96)}
+.btn-day{background:linear-gradient(135deg,#ef4444,#b91c1c)}
+.btn-build{background:linear-gradient(135deg,#8b5cf6,#6d28d9)}
+.log{background:rgba(0,0,0,.3);border-radius:10px;padding:8px;max-height:100px;overflow-y:auto;font-size:.7rem;color:#94a3b8;line-height:1.6;margin-top:10px}
+</style></head><body>
+<div class="c">
+<h1>鬼ヶ島ライフ</h1>
+<div class="bar">
+<div class="bi"><div class="bl">日数</div><div class="bv" id="day">1</div></div>
+<div class="bi"><div class="bl">木材</div><div class="bv" id="wood">20</div></div>
+<div class="bi"><div class="bl">石材</div><div class="bv" id="stone">10</div></div>
+<div class="bi"><div class="bl">食糧</div><div class="bv" id="food">15</div></div>
+</div>
+<div class="tabs">
+<div class="tab active" onclick="switchTab(0)">島</div>
+<div class="tab" onclick="switchTab(1)">建設</div>
+<div class="tab" onclick="switchTab(2)">住民</div>
+</div>
+<div id="view"></div>
+<button class="btn btn-day" onclick="nextDay()">次の日へ</button>
+<div class="log" id="log"></div>
+</div>
+<script>
+const buildings=[
+  {name:'鬼の小屋',emoji:'🏚️',wood:10,stone:5,food:0,desc:'住民+1',effect:'pop'},
+  {name:'農場',emoji:'🌾',wood:5,stone:0,food:0,desc:'食糧+3/日',effect:'farm'},
+  {name:'採石場',emoji:'⛏️',wood:8,stone:0,food:0,desc:'石材+2/日',effect:'quarry'},
+  {name:'製材所',emoji:'🪵',wood:0,stone:5,food:0,desc:'木材+3/日',effect:'lumber'},
+  {name:'温泉',emoji:'♨️',wood:15,stone:10,food:0,desc:'住民の幸福度UP',effect:'spa'},
+  {name:'道場',emoji:'⚔️',wood:10,stone:10,food:0,desc:'島の防衛力UP',effect:'dojo'}
+];
+const oniNames=['赤鬼のゴン太','青鬼のサブロウ','鬼姫ヒメコ','鬼大将ボスケ','小鬼チビ丸','鬼婆オニバ'];
+const oniEmojis=['👹','👺','👸','💪','👶','👵'];
+let s={day:1,wood:20,stone:10,food:15,tab:0,
+  map:Array(16).fill(null).map((_,i)=>[12,13,14,15].includes(i)?{type:'water'}:null),
+  onis:[{name:'赤鬼のゴン太',emoji:'👹',mood:80,skill:'力仕事'},{name:'青鬼のサブロウ',emoji:'👺',mood:70,skill:'知恵'}],
+  production:{wood:0,stone:0,food:0,spa:0,dojo:0}
+};
+function log(m){const l=document.getElementById('log');l.innerHTML=m+'<br>'+l.innerHTML}
+function up(){
+  document.getElementById('day').textContent=s.day;
+  document.getElementById('wood').textContent=s.wood;
+  document.getElementById('stone').textContent=s.stone;
+  document.getElementById('food').textContent=s.food;
+}
+function switchTab(t){s.tab=t;document.querySelectorAll('.tab').forEach((el,i)=>el.classList.toggle('active',i===t));render()}
+function render(){
+  up();const v=document.getElementById('view');
+  if(s.tab===0){
+    v.innerHTML=`<div class="panel"><h2>鬼ヶ島マップ</h2><div class="island">${s.map.map((t,i)=>{
+      if(t&&t.type==='water')return`<div class="tile water">🌊</div>`;
+      if(t&&t.building)return`<div class="tile" title="${t.building.name}">${t.building.emoji}</div>`;
+      return`<div class="tile" onclick="placeTile(${i})">🌿</div>`;
+    }).join('')}</div></div>
+    <div class="panel"><h2>生産量/日</h2><div style="font-size:.8rem;color:#94a3b8">木材+${s.production.wood} | 石材+${s.production.stone} | 食糧+${s.production.food}</div></div>`;
+  }else if(s.tab===1){
+    v.innerHTML=`<div class="panel"><h2>建設メニュー</h2><div class="grid2">${buildings.map((b,i)=>`<div class="cell" onclick="build(${i})"><div class="cell-e">${b.emoji}</div><div class="cell-n">${b.name}</div><div class="cell-d">${b.desc}</div><div class="cell-d">木${b.wood} 石${b.stone}</div></div>`).join('')}</div></div>`;
+  }else{
+    v.innerHTML=`<div class="panel"><h2>島の住民 (${s.onis.length}人)</h2>${s.onis.map(o=>{
+      const col=o.mood>=70?'#4ade80':o.mood>=40?'#fbbf24':'#f87171';
+      return`<div class="oni"><div class="oni-e">${o.emoji}</div><div class="oni-info"><div class="oni-name">${o.name}</div><div class="oni-mood">特技: ${o.skill} | 気分: ${o.mood}%</div><div class="mood-bar"><div class="mood-fill" style="width:${o.mood}%;background:${col}"></div></div></div></div>`;
+    }).join('')}</div>`;
+  }
+}
+let pendingBuild=null;
+function build(i){
+  const b=buildings[i];
+  if(s.wood<b.wood||s.stone<b.stone){log('資材が足りません！');return}
+  pendingBuild=b;s.tab=0;switchTab(0);log(`${b.emoji}${b.name}を配置してください（空きマスをタップ）`);
+}
+function placeTile(i){
+  if(s.map[i]&&(s.map[i].type==='water'||s.map[i].building))return;
+  if(pendingBuild){
+    const b=pendingBuild;s.wood-=b.wood;s.stone-=b.stone;
+    s.map[i]={building:b};
+    if(b.effect==='farm')s.production.food+=3;
+    if(b.effect==='quarry')s.production.stone+=2;
+    if(b.effect==='lumber')s.production.wood+=3;
+    if(b.effect==='spa')s.production.spa++;
+    if(b.effect==='dojo')s.production.dojo++;
+    if(b.effect==='pop'&&oniNames.length>s.onis.length){
+      const ni=s.onis.length;
+      s.onis.push({name:oniNames[ni],emoji:oniEmojis[ni],mood:60,skill:['料理','釣り','歌','踊り'][Math.floor(Math.random()*4)]});
+      log(`新しい住民「${oniNames[ni]}」が引っ越してきた！`);
+    }
+    log(`${b.emoji}${b.name}を建設しました！`);
+    pendingBuild=null;render();
+  }else{
+    // gather resources
+    const r=Math.random();
+    if(r<.4){s.wood+=3;log('木材を3つ採集した！🪵')}
+    else if(r<.7){s.stone+=2;log('石材を2つ採集した！🪨')}
+    else{s.food+=2;log('木の実を2つ見つけた！🍎')}
+    render();
+  }
+}
+function nextDay(){
+  s.day++;
+  s.wood+=s.production.wood;s.stone+=s.production.stone;s.food+=s.production.food;
+  const consume=s.onis.length*2;
+  if(s.food>=consume){s.food-=consume}else{s.food=0;s.onis.forEach(o=>o.mood=Math.max(0,o.mood-15));log('食糧不足！住民の気分が下がった...')}
+  s.onis.forEach(o=>{o.mood=Math.min(100,o.mood+(s.production.spa>0?5:0)+Math.floor(Math.random()*5)-2)});
+  const events=['桃太郎が偵察に来た！防衛力で追い払った。','海から宝箱が流れ着いた！','鬼の祭りで皆が楽しんだ！','嵐が来て少し被害を受けた...'];
+  const ev=events[Math.floor(Math.random()*events.length)];
+  if(ev.includes('宝箱')){s.wood+=5;s.stone+=3;s.food+=3}
+  if(ev.includes('嵐')){s.wood=Math.max(0,s.wood-3)}
+  if(ev.includes('祭り'))s.onis.forEach(o=>o.mood=Math.min(100,o.mood+10));
+  log(`【${s.day}日目】${ev}`);
+  render();
+}
+render();
+</script></body></html>
