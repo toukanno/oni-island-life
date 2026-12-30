@@ -19,3 +19,11 @@ open index.html
 
 - ブラウザだけで完結する鬼ヶ島ライフアプリ
 - データはlocalStorageに保存（該当する場合）
+
+## デモ
+
+https://toukanno.github.io/oni-island-life/
+
+## ライセンス
+
+[MIT License](LICENSE)
